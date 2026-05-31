@@ -1,0 +1,450 @@
+Paste this into a file named `index.html`:
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Trainer Allen</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #b7d7f7;
+  font-family: 'Press Start 2P', monospace;
+  color: #111;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 12px;
+}
+
+#game {
+  width: 390px;
+  max-width: 95vw;
+  background: #8cc56f;
+  border: 6px solid #222;
+  border-radius: 10px;
+  padding: 14px;
+  box-shadow: 0 8px 0 #333;
+}
+
+.screen {
+  position: relative;
+  height: 430px;
+  background: linear-gradient(#9bd37b 60%, #6daa57 60%);
+  border: 4px solid #222;
+  overflow: hidden;
+}
+
+.trainer {
+  position: absolute;
+  width: 90px;
+  height: 120px;
+  image-rendering: pixelated;
+}
+
+.allen {
+  left: 35px;
+  bottom: 135px;
+  transform: scale(1.15);
+}
+
+.kahyla {
+  right: 35px;
+  top: 60px;
+}
+
+.sprite {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.hair {
+  width: 58px;
+  height: 30px;
+  background: #24120d;
+  position: absolute;
+  left: 16px;
+  top: 0;
+  border: 4px solid #111;
+  border-radius: 12px 12px 4px 4px;
+}
+
+.head {
+  width: 46px;
+  height: 46px;
+  background: #d79a68;
+  border: 4px solid #111;
+  position: absolute;
+  left: 22px;
+  top: 10px;
+  border-radius: 8px;
+}
+
+.glasses {
+  position: absolute;
+  top: 29px;
+  left: 26px;
+  font-size: 18px;
+}
+
+.mustache {
+  position: absolute;
+  width: 28px;
+  height: 6px;
+  background: #24120d;
+  top: 43px;
+  left: 31px;
+  border-radius: 10px;
+}
+
+.body {
+  width: 58px;
+  height: 48px;
+  background: #111;
+  border: 4px solid #111;
+  position: absolute;
+  left: 16px;
+  top: 56px;
+  border-radius: 8px;
+}
+
+.legs {
+  position: absolute;
+  left: 24px;
+  top: 102px;
+  font-size: 20px;
+}
+
+.shoes {
+  position: absolute;
+  left: 20px;
+  top: 123px;
+  font-size: 13px;
+}
+
+.khair {
+  width: 62px;
+  height: 70px;
+  background: #1b0f0c;
+  border: 4px solid #111;
+  position: absolute;
+  left: 14px;
+  top: 0;
+  border-radius: 20px 20px 12px 12px;
+}
+
+.kface {
+  width: 42px;
+  height: 42px;
+  background: #c9845c;
+  border: 4px solid #111;
+  position: absolute;
+  left: 24px;
+  top: 18px;
+  border-radius: 8px;
+}
+
+.kbrows {
+  position: absolute;
+  top: 29px;
+  left: 31px;
+  font-size: 12px;
+}
+
+.kbody {
+  width: 48px;
+  height: 36px;
+  background: #111;
+  border: 4px solid #111;
+  position: absolute;
+  left: 21px;
+  top: 62px;
+}
+
+.skirt {
+  width: 58px;
+  height: 30px;
+  background: #b72f3f;
+  border: 4px solid #111;
+  position: absolute;
+  left: 16px;
+  top: 94px;
+}
+
+.dialogue {
+  height: 130px;
+  background: #fff;
+  border: 5px solid #222;
+  margin-top: 12px;
+  padding: 14px;
+  font-size: 11px;
+  line-height: 1.7;
+  overflow-y: auto;
+}
+
+.menu {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+button {
+  font-family: 'Press Start 2P', monospace;
+  background: #fff;
+  border: 4px solid #222;
+  padding: 12px 8px;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #f8d84a;
+}
+
+.hidden { display: none; }
+
+.center {
+  text-align: center;
+  padding: 95px 18px 0;
+  font-size: 13px;
+  line-height: 2;
+}
+
+.final {
+  background: #ffd6e7;
+}
+
+.hearts {
+  font-size: 24px;
+  animation: float 1.2s infinite alternate;
+}
+
+@keyframes float {
+  from { transform: translateY(0); }
+  to { transform: translateY(-10px); }
+}
+
+.flash {
+  animation: flash 0.25s alternate 8;
+}
+
+@keyframes flash {
+  from { background: white; }
+  to { background: #ffd6e7; }
+}
+
+.xpbar {
+  width: 90%;
+  height: 24px;
+  border: 4px solid #222;
+  margin: 20px auto;
+  background: white;
+}
+
+.fill {
+  height: 100%;
+  width: 0%;
+  background: #4caf50;
+  animation: fillxp 2s forwards;
+}
+
+@keyframes fillxp {
+  to { width: 100%; }
+}
+
+@media (max-width: 420px) {
+  #game { padding: 10px; }
+  .screen { height: 380px; }
+  .allen { left: 25px; bottom: 120px; }
+  .kahyla { right: 25px; top: 50px; }
+  .dialogue { font-size: 10px; height: 135px; }
+  button { font-size: 9px; }
+}
+</style>
+</head>
+
+<body>
+<div id="game">
+  <div id="screen" class="screen">
+    <div id="battle">
+      <div class="trainer allen">
+        <div class="sprite">
+          <div class="hair"></div>
+          <div class="head"></div>
+          <div class="glasses">◉◉</div>
+          <div class="mustache"></div>
+          <div class="body"></div>
+          <div class="legs">▌ ▐</div>
+          <div class="shoes">⬛⬜</div>
+        </div>
+      </div>
+
+      <div class="trainer kahyla">
+        <div class="sprite">
+          <div class="khair"></div>
+          <div class="kface"></div>
+          <div class="kbrows">︶ ︶</div>
+          <div class="kbody"></div>
+          <div class="skirt"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="dialogue" class="dialogue"></div>
+
+  <div id="menu" class="menu hidden">
+    <button onclick="menuAction('fight')">FIGHT</button>
+    <button onclick="menuAction('bag')">BAG</button>
+    <button onclick="menuAction('pokemon')">POKÉMON</button>
+    <button onclick="menuAction('run')">RUN</button>
+  </div>
+
+  <div id="continueBox">
+    <button onclick="next()">Continue</button>
+  </div>
+</div>
+
+<script>
+const dialogue = document.getElementById("dialogue");
+const menu = document.getElementById("menu");
+const continueBox = document.getElementById("continueBox");
+const screen = document.getElementById("screen");
+
+let step = 0;
+
+const lines = [
+  "Trainer Allen...",
+  "A mysterious trainer appeared!",
+  "Trainer Kahyla wants to battle!",
+  "Trainer Kahyla wants to tell you something.",
+  "I really like spending time with you.",
+  "You are so silly and goofy, and you always make me feel so loved and special.",
+  "I would love to continue getting to know you more seriously.",
+  "Because I genuinely like you.",
+  "A question is approaching...",
+  "Trainer Allen...",
+  "Will you be my boyfriend?"
+];
+
+function typeText(text) {
+  dialogue.innerHTML = "";
+  let i = 0;
+  const interval = setInterval(() => {
+    dialogue.innerHTML += text.charAt(i);
+    i++;
+    if (i >= text.length) clearInterval(interval);
+  }, 32);
+}
+
+function next() {
+  if (step === 0) typeText(lines[0]);
+  if (step === 1) typeText(lines[1]);
+  if (step === 2) typeText(lines[2]);
+
+  if (step === 3) {
+    continueBox.classList.add("hidden");
+    menu.classList.remove("hidden");
+    typeText("What will Trainer Allen do?");
+  }
+
+  if (step >= 4 && step <= 9) {
+    typeText(lines[step - 1]);
+  }
+
+  if (step === 10) {
+    screen.innerHTML = `<div class="center">...</div>`;
+    typeText(lines[9]);
+  }
+
+  if (step === 11) {
+    typeText(lines[10]);
+    continueBox.innerHTML = `
+      <button onclick="yes()">YES ❤️</button>
+      <button onclick="yes()">OBVIOUSLY YES ❤️</button>
+    `;
+  }
+
+  step++;
+}
+
+function menuAction(action) {
+  if (action === "fight") {
+    typeText("It wasn't very effective.");
+    setTimeout(() => typeText("What will Trainer Allen do?"), 1800);
+  }
+
+  if (action === "bag") {
+    typeText("No item can help you now.");
+    setTimeout(() => typeText("What will Trainer Allen do?"), 1800);
+  }
+
+  if (action === "run") {
+    typeText("You can't run from this battle.");
+    setTimeout(() => typeText("What will Trainer Allen do?"), 1800);
+  }
+
+  if (action === "pokemon") {
+    menu.classList.add("hidden");
+    continueBox.classList.remove("hidden");
+    step = 4;
+    typeText("Trainer Kahyla wants to tell you something.");
+  }
+}
+
+function yes() {
+  continueBox.classList.add("hidden");
+  screen.classList.add("flash");
+
+  dialogue.innerHTML = `
+    Congratulations!<br>
+    Your relationship gained 999 XP.
+    <div class="xpbar"><div class="fill"></div></div>
+  `;
+
+  setTimeout(() => {
+    dialogue.innerHTML = "Relationship Lv. 9 → Lv. 10";
+  }, 2500);
+
+  setTimeout(() => {
+    dialogue.innerHTML = "What?";
+  }, 4200);
+
+  setTimeout(() => {
+    dialogue.innerHTML = "Relationship is evolving!";
+  }, 5600);
+
+  setTimeout(() => {
+    screen.className = "screen final";
+    screen.innerHTML = `
+      <div class="center">
+        <div class="hearts">❤️ ✨ ❤️</div>
+        <p>TRAINER ALLEN ❤️ TRAINER KAHYLA</p>
+      </div>
+    `;
+
+    dialogue.innerHTML = `
+      Congratulations!<br><br>
+      Relationship evolved into<br><br>
+      BOYFRIEND ❤️ GIRLFRIEND<br><br>
+      Achievement Unlocked:<br>
+      OFFICIAL COUPLE
+    `;
+  }, 7600);
+}
+
+next();
+</script>
+</body>
+</html>
+```
